@@ -1,15 +1,13 @@
-
 # Customer Segmentation using GMM & EM
 
-Machine Learning group project at Hochschule Bonn-Rhein-Sieg.
+Machine Learning Group Project  
+Hochschule Bonn-Rhein-Sieg – Winter Semester 2026/27
 
-## Project Description
+## Project Overview
 
-Customer Segmentation using Gaussian Mixture Models (GMM)
-and the Expectation-Maximization (EM) algorithm.
+This project focuses on Customer Segmentation using Gaussian Mixture Models (GMM) and the Expectation-Maximization (EM) algorithm.
 
-The project focuses on feature engineering, clustering,
-model evaluation, and customer behavior analysis.
+We will explore customer datasets, perform feature engineering, train different GMM models, and compare the resulting customer segments.
 
 ## Team Members
 
@@ -22,35 +20,84 @@ model evaluation, and customer behavior analysis.
 - Python
 - NumPy
 - pandas
-- scikit-learn
 - Matplotlib
 - Seaborn
+- scikit-learn
 - Jupyter Notebook
 - Visual Studio Code
+- Git & GitHub
 
-## Setup Instructions
+---
 
-### 1. Clone the repository
+# Getting Started
 
-Clone the GitHub repository and open it in VS Code.
+Follow these steps to set up the project locally.
 
-### 2. Create a virtual environment
+## 1. Prerequisites
 
-Windows:
+Make sure the following software is installed:
+
+- Python: https://www.python.org/downloads/
+- Git: https://git-scm.com/downloads
+- Visual Studio Code: https://code.visualstudio.com/
+
+### Required VS Code Extensions
+
+Install these extensions in VS Code:
+
+1. Python (Microsoft)
+2. Jupyter (Microsoft)
+
+Open VS Code, press `Ctrl + Shift + X`, search for the extensions, and install them.
+
+## 2. Clone the Repository
+
+Open VS Code and press:
+
+`Ctrl + Shift + P`
+
+Search for:
+
+`Git: Clone`
+
+Paste the repository URL:
 
 ```bash
-py -m venv .venv
+git clone https://github.com/YOUR-USERNAME/customer-segmentation-gmm.git
 ```
 
-macOS / Linux:
+Open the cloned project folder in VS Code.
+
+Alternatively, clone it directly from Git Bash:
 
 ```bash
-python3 -m venv .venv
+git clone https://github.com/YOUR-USERNAME/customer-segmentation-gmm.git
+cd customer-segmentation-gmm
 ```
 
-### 3. Activate the environment
+## 3. Create a Virtual Environment
 
-Windows PowerShell:
+Open a terminal in VS Code.
+
+For Windows using Git Bash:
+
+```bash
+python -m venv .venv
+```
+
+This creates a local `.venv` folder containing the Python environment.
+
+Each team member should create their own virtual environment.
+
+## 4. Activate the Virtual Environment
+
+Windows – Git Bash:
+
+```bash
+source .venv/Scripts/activate
+```
+
+Windows – PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -62,28 +109,112 @@ macOS / Linux:
 source .venv/bin/activate
 ```
 
-### 4. Install dependencies
+Once activated, the terminal should display:
+
+```text
+(.venv)
+```
+
+## 5. Install Project Dependencies
+
+Run:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 5. Configure VS Code
+This installs all required Python packages.
 
-Install the Microsoft Python and Jupyter extensions.
+## 6. Verify Installation
 
-Select the Python interpreter from the local .venv environment.
+Run the following command in Git Bash:
 
-For Jupyter notebooks, select the same environment as kernel.
+```bash
+python -c 'import numpy, pandas, sklearn, matplotlib, seaborn, ipykernel; print("Setup successful!")'
+```
 
-## Collaboration
+Expected output:
 
-- Use separate branches for individual experiments.
-- Pull the latest changes before working.
-- Use descriptive commit messages.
-- Create pull requests to merge changes into main.
-- Avoid editing the same notebook simultaneously.
+```text
+Setup successful!
+```
+
+## 7. Configure Python in VS Code
+
+1. Open the project folder in VS Code.
+2. Press `Ctrl + Shift + P`.
+3. Search for `Python: Select Interpreter`.
+4. Select the Python interpreter inside `.venv`.
+
+## 8. Using Jupyter Notebooks
+
+To create a notebook:
+
+1. Create a new file with the `.ipynb` extension.
+2. Open it in VS Code.
+3. Click `Select Kernel` in the top-right corner.
+4. Select the Python environment `.venv`.
+5. Add a Python code cell.
+6. Execute the cell using `Shift + Enter`.
+
+Example:
+
+```python
+import pandas as pd
+import numpy as np
+from sklearn.mixture import GaussianMixture
+
+print("Jupyter is working!")
+```
+
+If the cell runs successfully, the environment is ready.
+
+---
+
+# Collaboration Guidelines
+
+To keep our work organized:
+
+1. Pull the latest changes before starting work.
+2. Create a separate branch for each task or experiment.
+3. Avoid editing the same notebook simultaneously.
+4. Use clear and descriptive commit messages.
+5. Push your branch to GitHub.
+6. Create a Pull Request before merging changes into `main`.
+
+Example:
+
+```bash
+git switch main
+git pull
+git switch -c feature/my-experiment
+```
+
+After completing your work:
+
+```bash
+git add .
+git commit -m "Add GMM experiment"
+git push -u origin feature/my-experiment
+```
+
+Then create a Pull Request on GitHub.
+
+## Important Notes
+
+- Do not commit the `.venv` folder.
+- Do not commit passwords or API keys.
+- Use the shared `requirements.txt` file for dependencies.
+- Keep experimental work in separate branches.
+- Document important design decisions and results.
+- Do not commit datasets until their usage and redistribution permissions have been checked.
 
 ## Project Status
 
-Initial setup. Dataset selection and experiments are pending.
+Project environment setup completed.
+
+Dataset exploration, feature engineering, GMM experiments, and evaluation will be added progressively.
+
+## Target Completion Date
+
+December 25, 2026.
