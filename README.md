@@ -25,7 +25,7 @@ The experiments use the Customer Personality Analysis dataset. The preparation n
 
 ## Dataset and features
 
-Source dataset: [Customer Personality Analysis on Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis).
+Source dataset: [Customer Personality Analysis on Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis). The Kaggle dataset page labels the source data **CC0: Public Domain** (checked 1 January 2027). Retain attribution to the dataset creator and source when reusing the data.
 
 The analysis derives five features:
 
