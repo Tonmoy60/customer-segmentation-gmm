@@ -1,220 +1,176 @@
-# Customer Segmentation using GMM & EM
+# Customer Segmentation with Gaussian Mixture Models
 
-Machine Learning Group Project  
-Hochschule Bonn-Rhein-Sieg – Winter Semester 2026/27
+A team machine-learning project exploring customer segmentation using **Gaussian Mixture Models (GMM)** and the **Expectation-Maximization (EM)** algorithm.
 
-## Project Overview
+**Course:** Machine Learning Group Project  
+**Institution:** Hochschule Bonn-Rhein-Sieg  
+**Semester:** Winter Semester 2026/27
 
-This project focuses on Customer Segmentation using Gaussian Mixture Models (GMM) and the Expectation-Maximization (EM) algorithm.
+## Project overview
 
-We will explore customer datasets, perform feature engineering, train different GMM models, and compare the resulting customer segments.
+The goal of this project is to investigate how customers can be grouped based on relevant features in a customer dataset. The planned workflow includes data exploration, preprocessing and feature engineering, fitting Gaussian Mixture Models, and comparing the resulting segments.
 
-## Team Members
+Gaussian Mixture Models provide a probabilistic clustering approach: rather than assigning each observation only to a single hard cluster, a fitted model can estimate the probability that an observation belongs to each component.
+
+This repository is a collaborative project. The README documents the project setup and intended workflow; model experiments and results should be added here as the team completes and verifies them.
+
+## Team
 
 - Abdelali El Amine
 - Md Azim Khan
 - Stelli Stelli
 
-## Technologies
+## Technology stack
+
+- **Language:** Python
+- **Data handling:** NumPy, pandas
+- **Machine learning:** scikit-learn
+- **Visualisation:** Matplotlib, Seaborn
+- **Development:** Jupyter Notebook, Visual Studio Code
+- **Collaboration:** Git and GitHub
+
+The dependencies are listed in [requirements.txt](requirements.txt).
+
+## Repository contents
+
+| Path | Purpose |
+|---|---|
+| `README.md` | Project overview and setup instructions |
+| `requirements.txt` | Python package dependencies |
+| `.gitignore` | Excludes local environments, caches and local data |
+| `test.ipynb` | Initial Jupyter environment smoke test |
+
+**Current note:** `test.ipynb` currently checks that Jupyter and the required imports work. It is not yet a documented GMM experiment notebook.
+
+## Getting started
+
+### 1. Prerequisites
+
+Install:
 
 - Python
-- NumPy
-- pandas
-- Matplotlib
-- Seaborn
-- scikit-learn
-- Jupyter Notebook
-- Visual Studio Code
-- Git & GitHub
+- Git
+- Visual Studio Code (optional)
+- The Python and Jupyter extensions for Visual Studio Code (optional)
 
----
-
-# Getting Started
-
-Follow these steps to set up the project locally.
-
-## 1. Prerequisites
-
-Make sure the following software is installed:
-
-- Python: https://www.python.org/downloads/
-- Git: https://git-scm.com/downloads
-- Visual Studio Code: https://code.visualstudio.com/
-
-### Required VS Code Extensions
-
-Install these extensions in VS Code:
-
-1. Python (Microsoft)
-2. Jupyter (Microsoft)
-
-Open VS Code, press `Ctrl + Shift + X`, search for the extensions, and install them.
-
-## 2. Clone the Repository
-
-Open VS Code and press:
-
-`Ctrl + Shift + P`
-
-Search for:
-
-`Git: Clone`
-
-Paste the repository URL:
+### 2. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/customer-segmentation-gmm.git
-```
-
-Open the cloned project folder in VS Code.
-
-Alternatively, clone it directly from Git Bash:
-
-```bash
-git clone https://github.com/YOUR-USERNAME/customer-segmentation-gmm.git
+git clone https://github.com/Tonmoy60/customer-segmentation-gmm.git
 cd customer-segmentation-gmm
 ```
 
-## 3. Create a Virtual Environment
+### 3. Create a virtual environment
 
-Open a terminal in VS Code.
-
-For Windows using Git Bash:
-
-```bash
-python -m venv .venv
-```
-
-This creates a local `.venv` folder containing the Python environment.
-
-Each team member should create their own virtual environment.
-
-## 4. Activate the Virtual Environment
-
-Windows – Git Bash:
-
-```bash
-source .venv/Scripts/activate
-```
-
-Windows – PowerShell:
+**Windows (PowerShell):**
 
 ```powershell
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-macOS / Linux:
+**Windows (Git Bash):**
 
 ```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
+
+**macOS / Linux:**
+
+```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Once activated, the terminal should display:
-
-```text
-(.venv)
-```
-
-## 5. Install Project Dependencies
-
-Run:
+### 4. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-This installs all required Python packages.
-
-## 6. Verify Installation
-
-Run the following command in Git Bash:
+### 5. Verify the environment
 
 ```bash
-python -c 'import numpy, pandas, sklearn, matplotlib, seaborn, ipykernel; print("Setup successful!")'
+python -c "import numpy, pandas, sklearn, matplotlib, seaborn, ipykernel; print('Environment setup successful.')"
 ```
 
-Expected output:
+### 6. Open the notebook
 
-```text
-Setup successful!
+Start Jupyter:
+
+```bash
+jupyter notebook
 ```
 
-## 7. Configure Python in VS Code
+Alternatively, open the repository in Visual Studio Code, open `test.ipynb`, and select the Python interpreter from the `.venv` environment.
 
-1. Open the project folder in VS Code.
-2. Press `Ctrl + Shift + P`.
-3. Search for `Python: Select Interpreter`.
-4. Select the Python interpreter inside `.venv`.
+## Planned machine-learning workflow
 
-## 8. Using Jupyter Notebooks
+The project aims to document the following stages as experiments are implemented:
 
-To create a notebook:
+1. **Dataset understanding:** Describe the dataset, its source, features and target use.
+2. **Exploratory data analysis:** Inspect distributions, relationships, missing values and potential outliers.
+3. **Preprocessing:** Document transformations and feature scaling, including the reasoning behind each choice.
+4. **Model fitting:** Train Gaussian Mixture Models with documented configurations.
+5. **Model selection:** Compare candidate component counts and explain the selection criteria used.
+6. **Cluster interpretation:** Profile the resulting segments and visualise meaningful differences.
+7. **Evaluation:** Report appropriate metrics and limitations, supported by reproducible outputs.
 
-1. Create a new file with the `.ipynb` extension.
-2. Open it in VS Code.
-3. Click `Select Kernel` in the top-right corner.
-4. Select the Python environment `.venv`.
-5. Add a Python code cell.
-6. Execute the cell using `Shift + Enter`.
+No model performance figures or final cluster interpretations are reported here until they have been produced and verified by the team.
 
-Example:
+## Dataset and data handling
 
-```python
-import pandas as pd
-import numpy as np
-from sklearn.mixture import GaussianMixture
+Document the dataset name, original source, licence or usage conditions, selected features, and preprocessing decisions when the team finalises the experiment.
 
-print("Jupyter is working!")
-```
+The current `.gitignore` excludes the local `data/` directory. Keep local or restricted datasets out of Git unless the team has confirmed that redistribution is permitted. Provide clear download instructions or a small permitted sample when appropriate.
 
-If the cell runs successfully, the environment is ready.
+## Collaboration
 
----
-
-# Collaboration Guidelines
-
-To keep our work organized:
+To keep team contributions organised:
 
 1. Pull the latest changes before starting work.
-2. Create a separate branch for each task or experiment.
+2. Create a branch for each task or experiment.
 3. Avoid editing the same notebook simultaneously.
-4. Use clear and descriptive commit messages.
-5. Push your branch to GitHub.
-6. Create a Pull Request before merging changes into `main`.
+4. Use descriptive commit messages.
+5. Push your branch and open a Pull Request for review.
 
 Example:
 
 ```bash
 git switch main
 git pull
-git switch -c feature/my-experiment
+git switch -c feature/eda
 ```
 
-After completing your work:
+After making and testing changes:
 
 ```bash
 git add .
-git commit -m "Add GMM experiment"
-git push -u origin feature/my-experiment
+git commit -m "Add exploratory data analysis"
+git push -u origin feature/eda
 ```
 
-Then create a Pull Request on GitHub.
+Then open a Pull Request on GitHub.
 
-## Important Notes
+### Good repository practices
 
-- Do not commit the `.venv` folder.
-- Do not commit passwords or API keys.
-- Use the shared `requirements.txt` file for dependencies.
-- Keep experimental work in separate branches.
-- Document important design decisions and results.
-- Do not commit datasets until their usage and redistribution permissions have been checked.
+- Do not commit the `.venv/` directory.
+- Do not commit passwords, tokens or other secrets.
+- Keep dependencies documented in `requirements.txt`.
+- Clear unnecessary notebook outputs before committing.
+- Record random seeds and model configurations where relevant.
+- Explain important experimental decisions and limitations.
 
-## Project Status
+## Project status
 
-Project environment setup completed.
+**Environment setup:** The repository includes dependency instructions and an initial Jupyter smoke-test notebook.
 
-Dataset exploration, feature engineering, GMM experiments, and evaluation will be added progressively.
+**Next documentation and implementation milestones:** dataset description, exploratory analysis, preprocessing, GMM experiments, model comparison, and interpretation of customer segments.
 
-## Target Completion Date
+The status of each milestone should be updated as the team completes and reviews the corresponding work.
 
-December 25, 2026.
+## Acknowledgements
+
+This is a collaborative course project at Hochschule Bonn-Rhein-Sieg.
